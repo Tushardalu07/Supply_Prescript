@@ -15,6 +15,11 @@ def create_tables():
                     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 );
             """)
+             # Add ML feature storage to existing shipments table
+            cur.execute("""
+                ALTER TABLE shipments
+                ADD COLUMN IF NOT EXISTS ml_features JSONB;
+            """)
 
             # 2. Decisions table
             cur.execute("""

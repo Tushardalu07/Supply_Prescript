@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const BASE_URL = "http://localhost:8000";
+const BASE_URL = "http://localhost:8001";
 
 // Fetch shipments for Dashboard
 export const getAlerts = async () => {
@@ -45,4 +45,12 @@ export const getOutcomes = async () => {
     console.error("Unable to fetch decision outcomes:", error);
     return [];
   }
+};
+// Get XGBoost prediction for a saved shipment
+export const getShipmentPrediction = async (shipmentId) => {
+  const response = await axios.get(
+    `${BASE_URL}/shipments/${encodeURIComponent(shipmentId)}/prediction`
+  );
+
+  return response.data;
 };
